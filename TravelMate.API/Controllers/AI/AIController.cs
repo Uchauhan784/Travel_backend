@@ -27,4 +27,9 @@ public sealed class AIController(ICurrentUserService currentUserService, IAIMana
     [HttpPost("chat")]
     public async Task<ActionResult<ApiResponse<AIResponseDto>>> Chat(AIChatRequestDto request, CancellationToken cancellationToken)
         => Ok(await aiManager.ChatAsync(CurrentUserId ?? Guid.Empty, request, cancellationToken).ConfigureAwait(false));
+
+    /// <summary>Gets personalized AI travel recommendations.</summary>
+    [HttpGet("recommendations")]
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<RecommendationDto>>>> GetRecommendations(CancellationToken cancellationToken)
+        => Ok(await aiManager.GetRecommendationsAsync(CurrentUserId ?? Guid.Empty, cancellationToken).ConfigureAwait(false));
 }
