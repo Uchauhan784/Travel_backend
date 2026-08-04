@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="TravelMate.API/TravelMate.API.csproj" />
+  <Project Path="TravelMate.CORE/TravelMate.CORE.csproj" />
+  <Project Path="TravelMate.DIRESOLUTION/TravelMate.DIRESOLUTION.csproj" />
+  <Project Path="TravelMate.DOMAIN/TravelMate.DOMAIN.csproj" />
+  <Project Path="TravelMate.INTEGRATIONSERVICES/TravelMate.INTEGRATIONSERVICES.csproj" />
+  <Project Path="TravelMate.INTERFACE/TravelMate.INTERFACE.csproj" />
+  <Project Path="TravelMate.PERSISTENCE/TravelMate.PERSISTENCE.csproj" />
+  <Project Path="TravelMate.UNITTEST/TravelMate.UNITTEST.csproj" />
+  <Project Path="TravelMate.UTILITY/TravelMate.UTILITY.csproj" />
+</Solution>

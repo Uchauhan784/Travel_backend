@@ -1,0 +1,28 @@
+@TravelMate.API_HostAddress = http://localhost:5064
+
+POST {{TravelMate.API_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Travel Mate",
+  "email": "traveler@example.com",
+  "password": "Password123!"
+}
+
+###
+
+POST {{TravelMate.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "traveler@example.com",
+  "password": "Password123!"
+}
+
+###
+
+GET {{TravelMate.API_HostAddress}}/api/trips
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###

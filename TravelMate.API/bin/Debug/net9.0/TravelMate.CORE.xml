@@ -1,0 +1,246 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TravelMate.CORE</name>
+    </assembly>
+    <members>
+        <member name="T:TravelMate.CORE.Application.AI.AIManager">
+            <summary>
+            Handles AI-assisted travel workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.AI.AIManager.#ctor(TravelMate.INTERFACE.CrossCutting.IAIProvider,TravelMate.INTERFACE.Persistence.IAIHistoryRepository)">
+            <summary>
+            Handles AI-assisted travel workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.AI.AIManager.GenerateItineraryAsync(System.Guid,TravelMate.INTERFACE.Model.AITravelRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.AI.AIManager.GeneratePackingListAsync(System.Guid,TravelMate.INTERFACE.Model.AITravelRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.AI.AIManager.ChatAsync(System.Guid,TravelMate.INTERFACE.Model.AIChatRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Application.Auth.AuthManager">
+            <summary>
+            Handles authentication business workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Auth.AuthManager.#ctor(TravelMate.INTERFACE.Persistence.IUserRepository,TravelMate.INTERFACE.Persistence.IUserPreferenceRepository,TravelMate.INTERFACE.CrossCutting.IPasswordHasher,TravelMate.INTERFACE.CrossCutting.IJwtTokenService)">
+            <summary>
+            Handles authentication business workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Auth.AuthManager.RegisterAsync(TravelMate.INTERFACE.Model.RegisterRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Auth.AuthManager.LoginAsync(TravelMate.INTERFACE.Model.LoginRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Application.Budget.BudgetManager">
+            <summary>
+            Handles budget planning workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Budget.BudgetManager.PlanAsync(TravelMate.INTERFACE.Model.BudgetPlanRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.RegisterRequestValidator">
+            <summary>Validates registration requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.RegisterRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.LoginRequestValidator">
+            <summary>Validates login requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.LoginRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.CreateTripRequestValidator">
+            <summary>Validates trip creation requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.CreateTripRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.UpdateTripRequestValidator">
+            <summary>Validates trip update requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.UpdateTripRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.CreateExpenseRequestValidator">
+            <summary>Validates expense requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.CreateExpenseRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.PackingItemRequestValidator">
+            <summary>Validates packing item requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.PackingItemRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.AITravelRequestValidator">
+            <summary>Validates AI travel requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.AITravelRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.AIChatRequestValidator">
+            <summary>Validates AI chat requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.AIChatRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.BudgetPlanRequestValidator">
+            <summary>Validates budget planning requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.BudgetPlanRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Common.UpdateProfileRequestValidator">
+            <summary>Validates profile update requests.</summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Common.UpdateProfileRequestValidator.#ctor">
+            <summary>Initializes validator rules.</summary>
+        </member>
+        <member name="T:TravelMate.CORE.Application.Expense.ExpenseManager">
+            <summary>
+            Handles expense tracking business workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Expense.ExpenseManager.#ctor(TravelMate.INTERFACE.Persistence.IExpenseRepository,TravelMate.INTERFACE.Persistence.ITripRepository,AutoMapper.IMapper)">
+            <summary>
+            Handles expense tracking business workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Expense.ExpenseManager.AddAsync(System.Guid,TravelMate.INTERFACE.Model.CreateExpenseRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Expense.ExpenseManager.ListAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Application.Map.MapManager">
+            <summary>
+            Handles map workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Map.MapManager.#ctor(TravelMate.INTERFACE.CrossCutting.IMapProvider)">
+            <summary>
+            Handles map workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Map.MapManager.SearchAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Application.Packing.PackingManager">
+            <summary>
+            Handles packing list business workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Packing.PackingManager.#ctor(TravelMate.INTERFACE.Persistence.IPackingRepository,TravelMate.INTERFACE.Persistence.ITripRepository,AutoMapper.IMapper)">
+            <summary>
+            Handles packing list business workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Packing.PackingManager.AddAsync(System.Guid,TravelMate.INTERFACE.Model.PackingItemRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Packing.PackingManager.ListAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Packing.PackingManager.SetPackedAsync(System.Guid,System.Guid,System.Boolean,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Application.Profile.ProfileManager">
+            <summary>
+            Handles user profile workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Profile.ProfileManager.#ctor(TravelMate.INTERFACE.Persistence.IUserRepository,TravelMate.INTERFACE.Persistence.IUserPreferenceRepository,AutoMapper.IMapper)">
+            <summary>
+            Handles user profile workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Profile.ProfileManager.GetAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Profile.ProfileManager.UpdateAsync(System.Guid,TravelMate.INTERFACE.Model.UpdateProfileRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Application.Trip.TripManager">
+            <summary>
+            Handles trip management business workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Trip.TripManager.#ctor(TravelMate.INTERFACE.Persistence.ITripRepository,AutoMapper.IMapper)">
+            <summary>
+            Handles trip management business workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Trip.TripManager.CreateAsync(System.Guid,TravelMate.INTERFACE.Model.CreateTripRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Trip.TripManager.GetAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Trip.TripManager.ListAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Trip.TripManager.UpdateAsync(System.Guid,System.Guid,TravelMate.INTERFACE.Model.UpdateTripRequestDto,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.CORE.Application.Trip.TripManager.DeleteAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Application.Weather.WeatherManager">
+            <summary>
+            Handles weather workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Weather.WeatherManager.#ctor(TravelMate.INTERFACE.CrossCutting.IWeatherProvider)">
+            <summary>
+            Handles weather workflows.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.Application.Weather.WeatherManager.GetAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.ManagerHelper.UserIdGuard">
+            <summary>
+            Provides guard helpers for authenticated user identifiers.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.ManagerHelper.UserIdGuard.Unauthorized``1">
+            <summary>
+            Creates a standardized unauthorized response.
+            </summary>
+        </member>
+        <member name="T:TravelMate.CORE.MappingProfile.TravelMateMappingProfile">
+            <summary>
+            AutoMapper profile for TravelMateAI DTO mappings.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.MappingProfile.TravelMateMappingProfile.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:TravelMate.CORE.MappingProfile.TravelMateMappingProfile"/> class.
+            </summary>
+        </member>
+        <member name="T:TravelMate.CORE.ModelBindingProvider.DateOnlyModelBinderProvider">
+            <summary>
+            Placeholder for custom model-binding extensions.
+            </summary>
+        </member>
+        <member name="M:TravelMate.CORE.ModelBindingProvider.DateOnlyModelBinderProvider.GetBinder(Microsoft.AspNetCore.Mvc.ModelBinding.ModelBinderProviderContext)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.CORE.Service.CoreAssemblyMarker">
+            <summary>
+            Marker type used for assembly scanning.
+            </summary>
+        </member>
+    </members>
+</doc>

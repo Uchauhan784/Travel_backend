@@ -1,0 +1,11 @@
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\bin\Debug\net10.0\TravelMate.PERSISTENCE.deps.json
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\bin\Debug\net10.0\TravelMate.PERSISTENCE.dll
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\bin\Debug\net10.0\TravelMate.PERSISTENCE.pdb
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\obj\Debug\net10.0\TravelMate.PERSISTENCE.GeneratedMSBuildEditorConfig.editorconfig
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\obj\Debug\net10.0\TravelMate.PERSISTENCE.AssemblyInfoInputs.cache
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\obj\Debug\net10.0\TravelMate.PERSISTENCE.AssemblyInfo.cs
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\obj\Debug\net10.0\TravelMate.PERSISTENCE.csproj.CoreCompileInputs.cache
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\obj\Debug\net10.0\TravelMate.PERSISTENCE.dll
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\obj\Debug\net10.0\refint\TravelMate.PERSISTENCE.dll
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\obj\Debug\net10.0\TravelMate.PERSISTENCE.pdb
+D:\KRA\TravelMateAI\TravelMate.PERSISTENCE\obj\Debug\net10.0\ref\TravelMate.PERSISTENCE.dll

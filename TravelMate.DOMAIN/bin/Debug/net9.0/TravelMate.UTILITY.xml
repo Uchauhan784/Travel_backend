@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TravelMate.UTILITY</name>
+    </assembly>
+    <members>
+        <member name="T:TravelMate.UTILITY.Constants.ApplicationConstants">
+            <summary>
+            Contains application-wide constants.
+            </summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Constants.ApplicationConstants.CorsPolicy">
+            <summary>
+            Default API CORS policy name.
+            </summary>
+        </member>
+        <member name="T:TravelMate.UTILITY.Enums.ExpenseCategory">
+            <summary>
+            Represents supported expense categories.
+            </summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.ExpenseCategory.Accommodation">
+            <summary>Accommodation expense.</summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.ExpenseCategory.Food">
+            <summary>Food expense.</summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.ExpenseCategory.Transport">
+            <summary>Transport expense.</summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.ExpenseCategory.Activity">
+            <summary>Activity expense.</summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.ExpenseCategory.Miscellaneous">
+            <summary>Miscellaneous expense.</summary>
+        </member>
+        <member name="T:TravelMate.UTILITY.Enums.TripStatus">
+            <summary>
+            Represents the lifecycle status of a trip.
+            </summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.TripStatus.Planning">
+            <summary>The trip is being planned.</summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.TripStatus.Active">
+            <summary>The trip is active.</summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.TripStatus.Completed">
+            <summary>The trip has completed.</summary>
+        </member>
+        <member name="F:TravelMate.UTILITY.Enums.TripStatus.Cancelled">
+            <summary>The trip was cancelled.</summary>
+        </member>
+        <member name="T:TravelMate.UTILITY.Extension.StringExtensions">
+            <summary>
+            Provides string extension helpers.
+            </summary>
+        </member>
+        <member name="M:TravelMate.UTILITY.Extension.StringExtensions.HasValue(System.String)">
+            <summary>
+            Returns true when a string contains useful text.
+            </summary>
+        </member>
+        <member name="T:TravelMate.UTILITY.Helper.IDateTimeProvider">
+            <summary>
+            Provides system date and time values.
+            </summary>
+        </member>
+        <member name="P:TravelMate.UTILITY.Helper.IDateTimeProvider.UtcNow">
+            <summary>
+            Gets the current UTC date and time.
+            </summary>
+        </member>
+        <member name="T:TravelMate.UTILITY.Helper.DateTimeProvider">
+            <summary>
+            Default system-backed date and time provider.
+            </summary>
+        </member>
+        <member name="P:TravelMate.UTILITY.Helper.DateTimeProvider.UtcNow">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

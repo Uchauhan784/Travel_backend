@@ -1,0 +1,362 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TravelMate.INTERFACE</name>
+    </assembly>
+    <members>
+        <member name="T:TravelMate.INTERFACE.Application.IAuthManager">
+            <summary>Defines authentication use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IAuthManager.RegisterAsync(TravelMate.INTERFACE.Model.RegisterRequestDto,System.Threading.CancellationToken)">
+            <summary>Registers a new user.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IAuthManager.LoginAsync(TravelMate.INTERFACE.Model.LoginRequestDto,System.Threading.CancellationToken)">
+            <summary>Authenticates an existing user.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Application.ITripManager">
+            <summary>Defines trip management use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.ITripManager.CreateAsync(System.Guid,TravelMate.INTERFACE.Model.CreateTripRequestDto,System.Threading.CancellationToken)">
+            <summary>Creates a trip for a user.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.ITripManager.GetAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets a trip by identifier.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.ITripManager.ListAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Lists trips for a user.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.ITripManager.UpdateAsync(System.Guid,System.Guid,TravelMate.INTERFACE.Model.UpdateTripRequestDto,System.Threading.CancellationToken)">
+            <summary>Updates a trip.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.ITripManager.DeleteAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Deletes a trip.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Application.IAIManager">
+            <summary>Defines AI travel use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IAIManager.GenerateItineraryAsync(System.Guid,TravelMate.INTERFACE.Model.AITravelRequestDto,System.Threading.CancellationToken)">
+            <summary>Generates an itinerary.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IAIManager.GeneratePackingListAsync(System.Guid,TravelMate.INTERFACE.Model.AITravelRequestDto,System.Threading.CancellationToken)">
+            <summary>Generates a packing list.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IAIManager.ChatAsync(System.Guid,TravelMate.INTERFACE.Model.AIChatRequestDto,System.Threading.CancellationToken)">
+            <summary>Handles travel chat messages.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Application.IBudgetManager">
+            <summary>Defines AI budget planning use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IBudgetManager.PlanAsync(TravelMate.INTERFACE.Model.BudgetPlanRequestDto,System.Threading.CancellationToken)">
+            <summary>Generates a budget plan.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Application.IPackingManager">
+            <summary>Defines packing list use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IPackingManager.AddAsync(System.Guid,TravelMate.INTERFACE.Model.PackingItemRequestDto,System.Threading.CancellationToken)">
+            <summary>Adds an item to a packing list.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IPackingManager.ListAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Lists packing items for a trip.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IPackingManager.SetPackedAsync(System.Guid,System.Guid,System.Boolean,System.Threading.CancellationToken)">
+            <summary>Sets an item packed state.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Application.IWeatherManager">
+            <summary>Defines weather use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IWeatherManager.GetAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Gets weather for a location.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Application.IMapManager">
+            <summary>Defines map use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IMapManager.SearchAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Searches places.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Application.IExpenseManager">
+            <summary>Defines expense tracking use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IExpenseManager.AddAsync(System.Guid,TravelMate.INTERFACE.Model.CreateExpenseRequestDto,System.Threading.CancellationToken)">
+            <summary>Adds an expense.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IExpenseManager.ListAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>Lists trip expenses.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Application.IProfileManager">
+            <summary>Defines profile use cases.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IProfileManager.GetAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets a user profile.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Application.IProfileManager.UpdateAsync(System.Guid,TravelMate.INTERFACE.Model.UpdateProfileRequestDto,System.Threading.CancellationToken)">
+            <summary>Updates a user profile.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.CrossCutting.ICurrentUserService">
+            <summary>Provides access to the current authenticated user.</summary>
+        </member>
+        <member name="P:TravelMate.INTERFACE.CrossCutting.ICurrentUserService.UserId">
+            <summary>Gets the current user identifier when authenticated.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.CrossCutting.IJwtTokenService">
+            <summary>Creates JWT tokens for authenticated users.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.CrossCutting.IJwtTokenService.CreateToken(TravelMate.DOMAIN.Auth.User)">
+            <summary>Creates a JWT token for the supplied user.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.CrossCutting.IPasswordHasher">
+            <summary>Provides password hashing and verification.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.CrossCutting.IPasswordHasher.Hash(System.String)">
+            <summary>Hashes a password.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.CrossCutting.IPasswordHasher.Verify(System.String,System.String)">
+            <summary>Verifies a password against a stored hash.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.CrossCutting.IAIProvider">
+            <summary>Defines an AI provider abstraction.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.CrossCutting.IAIProvider.GenerateAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Generates AI content for a prompt.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.CrossCutting.IWeatherProvider">
+            <summary>Defines a weather provider abstraction.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.CrossCutting.IWeatherProvider.GetWeatherAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Gets weather for a location.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.CrossCutting.IMapProvider">
+            <summary>Defines a map provider abstraction.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.CrossCutting.IMapProvider.SearchAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Searches places matching a query.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Messages.MessageConstants">
+            <summary>
+            Contains reusable response messages.
+            </summary>
+        </member>
+        <member name="F:TravelMate.INTERFACE.Messages.MessageConstants.NotFound">
+            <summary>Entity was not found.</summary>
+        </member>
+        <member name="F:TravelMate.INTERFACE.Messages.MessageConstants.InvalidCredentials">
+            <summary>Authentication failed.</summary>
+        </member>
+        <member name="F:TravelMate.INTERFACE.Messages.MessageConstants.Forbidden">
+            <summary>Operation was rejected.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.ApiResponse`1">
+            <summary>
+            Standard API response envelope used by every endpoint.
+            </summary>
+        </member>
+        <member name="P:TravelMate.INTERFACE.Model.ApiResponse`1.Success">
+            <summary>
+            Gets or sets a value indicating whether the operation succeeded.
+            </summary>
+        </member>
+        <member name="P:TravelMate.INTERFACE.Model.ApiResponse`1.Message">
+            <summary>
+            Gets or sets a human-readable response message.
+            </summary>
+        </member>
+        <member name="P:TravelMate.INTERFACE.Model.ApiResponse`1.Data">
+            <summary>
+            Gets or sets the response payload.
+            </summary>
+        </member>
+        <member name="P:TravelMate.INTERFACE.Model.ApiResponse`1.Errors">
+            <summary>
+            Gets or sets validation or processing errors.
+            </summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.ApiResponse`1.Ok(`0,System.String)">
+            <summary>
+            Creates a successful response.
+            </summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.ApiResponse`1.Fail(System.String,System.Collections.Generic.IReadOnlyCollection{System.String})">
+            <summary>
+            Creates a failed response.
+            </summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.RegisterRequestDto">
+            <summary>Registration request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.RegisterRequestDto.#ctor(System.String,System.String,System.String)">
+            <summary>Registration request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.LoginRequestDto">
+            <summary>Login request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.LoginRequestDto.#ctor(System.String,System.String)">
+            <summary>Login request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.AuthResponseDto">
+            <summary>Authentication response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.AuthResponseDto.#ctor(System.Guid,System.String,System.String,System.String,System.DateTime)">
+            <summary>Authentication response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.UserProfileDto">
+            <summary>User profile response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.UserProfileDto.#ctor(System.Guid,System.String,System.String,System.String,System.String,System.String)">
+            <summary>User profile response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.UpdateProfileRequestDto">
+            <summary>User profile update request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.UpdateProfileRequestDto.#ctor(System.String,System.String,System.String,System.String)">
+            <summary>User profile update request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.CreateTripRequestDto">
+            <summary>Trip creation request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.CreateTripRequestDto.#ctor(System.String,System.String,System.DateOnly,System.DateOnly,System.Decimal)">
+            <summary>Trip creation request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.UpdateTripRequestDto">
+            <summary>Trip update request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.UpdateTripRequestDto.#ctor(System.String,System.String,System.DateOnly,System.DateOnly,System.Decimal,TravelMate.UTILITY.Enums.TripStatus)">
+            <summary>Trip update request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.TripDto">
+            <summary>Trip response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.TripDto.#ctor(System.Guid,System.String,System.String,System.DateOnly,System.DateOnly,System.Decimal,TravelMate.UTILITY.Enums.TripStatus)">
+            <summary>Trip response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.TripDayDto">
+            <summary>Trip day response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.TripDayDto.#ctor(System.Guid,System.DateOnly,System.String)">
+            <summary>Trip day response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.CreateExpenseRequestDto">
+            <summary>Expense creation request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.CreateExpenseRequestDto.#ctor(System.Guid,System.String,TravelMate.UTILITY.Enums.ExpenseCategory,System.Decimal,System.String,System.DateOnly)">
+            <summary>Expense creation request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.ExpenseDto">
+            <summary>Expense response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.ExpenseDto.#ctor(System.Guid,System.Guid,System.String,TravelMate.UTILITY.Enums.ExpenseCategory,System.Decimal,System.String,System.DateOnly)">
+            <summary>Expense response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.PackingItemRequestDto">
+            <summary>Packing item request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.PackingItemRequestDto.#ctor(System.Guid,System.String,System.String)">
+            <summary>Packing item request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.PackingItemDto">
+            <summary>Packing item response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.PackingItemDto.#ctor(System.Guid,System.Guid,System.String,System.String,System.Boolean)">
+            <summary>Packing item response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.SetPackingItemPackedRequestDto">
+            <summary>Packing item packed-state request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.SetPackingItemPackedRequestDto.#ctor(System.Boolean)">
+            <summary>Packing item packed-state request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.AITravelRequestDto">
+            <summary>AI request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.AITravelRequestDto.#ctor(System.Nullable{System.Guid},System.String,System.Int32,System.String)">
+            <summary>AI request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.AIChatRequestDto">
+            <summary>AI chat request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.AIChatRequestDto.#ctor(System.Nullable{System.Guid},System.String)">
+            <summary>AI chat request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.AIResponseDto">
+            <summary>AI response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.AIResponseDto.#ctor(System.String)">
+            <summary>AI response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.BudgetPlanRequestDto">
+            <summary>Budget plan request DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.BudgetPlanRequestDto.#ctor(System.String,System.Int32,System.Decimal)">
+            <summary>Budget plan request DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.BudgetPlanDto">
+            <summary>Budget plan response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.BudgetPlanDto.#ctor(System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.Decimal,System.String)">
+            <summary>Budget plan response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.WeatherDto">
+            <summary>Weather response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.WeatherDto.#ctor(System.String,System.Decimal,System.String)">
+            <summary>Weather response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Model.PlaceSuggestionDto">
+            <summary>Map place response DTO.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Model.PlaceSuggestionDto.#ctor(System.String,System.Double,System.Double)">
+            <summary>Map place response DTO.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Persistence.IRepository`1">
+            <summary>
+            Defines generic repository operations for aggregate persistence.
+            </summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IRepository`1.GetByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets an entity by identifier.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IRepository`1.ListAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>Lists entities matching a predicate.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IRepository`1.AddAsync(`0,System.Threading.CancellationToken)">
+            <summary>Adds a new entity.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IRepository`1.UpdateAsync(`0,System.Threading.CancellationToken)">
+            <summary>Updates an entity.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IRepository`1.DeleteAsync(`0,System.Threading.CancellationToken)">
+            <summary>Soft deletes an entity.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Persistence.IUserRepository">
+            <summary>Provides user persistence operations.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IUserRepository.GetByEmailAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Gets a user by email address.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Persistence.ITripRepository">
+            <summary>Provides trip persistence operations.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.ITripRepository.GetByUserAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Lists trips for a user.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Persistence.IExpenseRepository">
+            <summary>Provides expense persistence operations.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IExpenseRepository.GetByTripAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Lists expenses for a trip.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Persistence.IPackingRepository">
+            <summary>Provides packing persistence operations.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IPackingRepository.GetByTripAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Lists packing items for a trip.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Persistence.IAIHistoryRepository">
+            <summary>Provides AI history persistence operations.</summary>
+        </member>
+        <member name="T:TravelMate.INTERFACE.Persistence.IUserPreferenceRepository">
+            <summary>Provides user preference persistence operations.</summary>
+        </member>
+        <member name="M:TravelMate.INTERFACE.Persistence.IUserPreferenceRepository.GetByUserAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>Gets preferences for a user.</summary>
+        </member>
+    </members>
+</doc>

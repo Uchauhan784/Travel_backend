@@ -1,0 +1,11 @@
+D:\KRA\TravelMateAI\TravelMate.UTILITY\bin\Debug\net10.0\TravelMate.UTILITY.deps.json
+D:\KRA\TravelMateAI\TravelMate.UTILITY\bin\Debug\net10.0\TravelMate.UTILITY.dll
+D:\KRA\TravelMateAI\TravelMate.UTILITY\bin\Debug\net10.0\TravelMate.UTILITY.pdb
+D:\KRA\TravelMateAI\TravelMate.UTILITY\obj\Debug\net10.0\TravelMate.UTILITY.GeneratedMSBuildEditorConfig.editorconfig
+D:\KRA\TravelMateAI\TravelMate.UTILITY\obj\Debug\net10.0\TravelMate.UTILITY.AssemblyInfoInputs.cache
+D:\KRA\TravelMateAI\TravelMate.UTILITY\obj\Debug\net10.0\TravelMate.UTILITY.AssemblyInfo.cs
+D:\KRA\TravelMateAI\TravelMate.UTILITY\obj\Debug\net10.0\TravelMate.UTILITY.csproj.CoreCompileInputs.cache
+D:\KRA\TravelMateAI\TravelMate.UTILITY\obj\Debug\net10.0\TravelMate.UTILITY.dll
+D:\KRA\TravelMateAI\TravelMate.UTILITY\obj\Debug\net10.0\refint\TravelMate.UTILITY.dll
+D:\KRA\TravelMateAI\TravelMate.UTILITY\obj\Debug\net10.0\TravelMate.UTILITY.pdb
+D:\KRA\TravelMateAI\TravelMate.UTILITY\obj\Debug\net10.0\ref\TravelMate.UTILITY.dll

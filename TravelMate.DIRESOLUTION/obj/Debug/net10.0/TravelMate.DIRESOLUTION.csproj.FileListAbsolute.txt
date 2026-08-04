@@ -1,0 +1,11 @@
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\bin\Debug\net10.0\TravelMate.DIRESOLUTION.deps.json
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\bin\Debug\net10.0\TravelMate.DIRESOLUTION.dll
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\bin\Debug\net10.0\TravelMate.DIRESOLUTION.pdb
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\obj\Debug\net10.0\TravelMate.DIRESOLUTION.GeneratedMSBuildEditorConfig.editorconfig
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\obj\Debug\net10.0\TravelMate.DIRESOLUTION.AssemblyInfoInputs.cache
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\obj\Debug\net10.0\TravelMate.DIRESOLUTION.AssemblyInfo.cs
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\obj\Debug\net10.0\TravelMate.DIRESOLUTION.csproj.CoreCompileInputs.cache
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\obj\Debug\net10.0\TravelMate.DIRESOLUTION.dll
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\obj\Debug\net10.0\refint\TravelMate.DIRESOLUTION.dll
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\obj\Debug\net10.0\TravelMate.DIRESOLUTION.pdb
+D:\KRA\TravelMateAI\TravelMate.DIRESOLUTION\obj\Debug\net10.0\ref\TravelMate.DIRESOLUTION.dll

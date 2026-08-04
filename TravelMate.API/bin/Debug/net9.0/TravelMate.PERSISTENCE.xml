@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TravelMate.PERSISTENCE</name>
+    </assembly>
+    <members>
+        <member name="T:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.UserConfiguration">
+            <summary>Configures the users table.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.UserConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{TravelMate.DOMAIN.Auth.User})">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.TripConfiguration">
+            <summary>Configures the trips table.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.TripConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{TravelMate.DOMAIN.Trip.Trip})">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.TripDayConfiguration">
+            <summary>Configures the trip days table.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.TripDayConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{TravelMate.DOMAIN.Trip.TripDay})">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.ExpenseConfiguration">
+            <summary>Configures the expenses table.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.ExpenseConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{TravelMate.DOMAIN.Expense.ExpenseItem})">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.PackingItemConfiguration">
+            <summary>Configures the packing items table.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.PackingItemConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{TravelMate.DOMAIN.Packing.PackingItem})">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.AIHistoryConfiguration">
+            <summary>Configures the AI history table.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.AIHistoryConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{TravelMate.DOMAIN.AI.AIHistory})">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.UserPreferenceConfiguration">
+            <summary>Configures the user preferences table.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.Entities.UserPreferenceConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{TravelMate.DOMAIN.Profile.UserPreference})">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext">
+            <summary>
+            Entity Framework Core database context for TravelMateAI.
+            </summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext})">
+            <summary>
+            Entity Framework Core database context for TravelMateAI.
+            </summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.Users">
+            <summary>Gets the users table.</summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.Trips">
+            <summary>Gets the trips table.</summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.TripDays">
+            <summary>Gets the trip days table.</summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.Expenses">
+            <summary>Gets the expenses table.</summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.PackingItems">
+            <summary>Gets the packing items table.</summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.AIHistory">
+            <summary>Gets the AI history table.</summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.UserPreferences">
+            <summary>Gets the user preferences table.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.SaveChangesAsync(System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Repository.UserRepository">
+            <summary>Entity Framework user repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.UserRepository.#ctor(TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext)">
+            <summary>Entity Framework user repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.UserRepository.GetByEmailAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Repository.TripRepository">
+            <summary>Entity Framework trip repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.TripRepository.#ctor(TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext)">
+            <summary>Entity Framework trip repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.TripRepository.GetByUserAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Repository.ExpenseRepository">
+            <summary>Entity Framework expense repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.ExpenseRepository.#ctor(TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext)">
+            <summary>Entity Framework expense repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.ExpenseRepository.GetByTripAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Repository.PackingRepository">
+            <summary>Entity Framework packing repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.PackingRepository.#ctor(TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext)">
+            <summary>Entity Framework packing repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.PackingRepository.GetByTripAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Repository.AIHistoryRepository">
+            <summary>Entity Framework AI history repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.AIHistoryRepository.#ctor(TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext)">
+            <summary>Entity Framework AI history repository.</summary>
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Repository.UserPreferenceRepository">
+            <summary>Entity Framework user preference repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.UserPreferenceRepository.#ctor(TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext)">
+            <summary>Entity Framework user preference repository.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.UserPreferenceRepository.GetByUserAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="T:TravelMate.PERSISTENCE.Repository.Repository`1">
+            <summary>
+            Generic Entity Framework repository implementation.
+            </summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.Repository`1.#ctor(TravelMate.PERSISTENCE.Database.TravelMateDb.TravelMateDbContext)">
+            <summary>
+            Generic Entity Framework repository implementation.
+            </summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Repository.Repository`1.DbContext">
+            <summary>Gets the database context.</summary>
+        </member>
+        <member name="P:TravelMate.PERSISTENCE.Repository.Repository`1.Set">
+            <summary>Gets the entity set.</summary>
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.Repository`1.GetByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.Repository`1.ListAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.Repository`1.AddAsync(`0,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.Repository`1.UpdateAsync(`0,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:TravelMate.PERSISTENCE.Repository.Repository`1.DeleteAsync(`0,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

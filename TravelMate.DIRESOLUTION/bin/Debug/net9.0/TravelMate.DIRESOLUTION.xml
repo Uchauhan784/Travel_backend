@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TravelMate.DIRESOLUTION</name>
+    </assembly>
+    <members>
+        <member name="T:TravelMate.DIRESOLUTION.DependencyInjection">
+            <summary>
+            Registers TravelMateAI application dependencies.
+            </summary>
+        </member>
+        <member name="M:TravelMate.DIRESOLUTION.DependencyInjection.AddTravelMateInfrastructure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Adds persistence, managers, integrations, and cross-cutting services.
+            </summary>
+        </member>
+    </members>
+</doc>
