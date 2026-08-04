@@ -42,6 +42,9 @@ public interface IAIManager
 
     /// <summary>Handles travel chat messages.</summary>
     Task<ApiResponse<AIResponseDto>> ChatAsync(Guid userId, AIChatRequestDto request, CancellationToken cancellationToken);
+
+    /// <summary>Gets AI recommendations for the dashboard.</summary>
+    Task<ApiResponse<IReadOnlyList<RecommendationDto>>> GetRecommendationsAsync(Guid userId, CancellationToken cancellationToken);
 }
 
 /// <summary>Defines AI budget planning use cases.</summary>

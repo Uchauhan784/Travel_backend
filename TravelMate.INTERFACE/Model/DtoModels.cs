@@ -60,7 +60,9 @@ public sealed record BudgetPlanRequestDto(string Destination, int Days, decimal 
 public sealed record BudgetPlanDto(decimal Accommodation, decimal Food, decimal Transport, decimal Activities, decimal Total, string Notes);
 
 /// <summary>Weather response DTO.</summary>
-public sealed record WeatherDto(string Location, decimal TemperatureCelsius, string Summary);
+public sealed record WeatherDto(string Location, decimal TemperatureCelsius, string Summary, int Humidity, decimal WindSpeed, decimal UvIndex, string Warning);
 
-/// <summary>Map place response DTO.</summary>
-public sealed record PlaceSuggestionDto(string Name, double Latitude, double Longitude);
+public sealed record PlaceSuggestionDto(string Name, double Latitude, double Longitude, double Rating = 0, string ImageUrl = "", double DistanceKm = 0, string Category = "Attraction", decimal Price = 0, string OpenUntil = "Open 24 Hours");
+
+/// <summary>AI recommendation DTO.</summary>
+public sealed record RecommendationDto(string Title, string Subtitle, int MatchPercentage, string ImageUrl);

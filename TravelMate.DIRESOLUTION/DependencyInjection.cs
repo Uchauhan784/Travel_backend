@@ -46,7 +46,7 @@ public static class DependencyInjection
                     maxRetryDelay: TimeSpan.FromSeconds(10),
                     errorNumbersToAdd: null)));
 
-        services.AddAutoMapper(typeof(TravelMateMappingProfile).Assembly);
+        services.AddAutoMapper(cfg => cfg.AddMaps(typeof(TravelMateMappingProfile).Assembly));
         services.AddValidatorsFromAssemblyContaining<RegisterRequestValidator>();
 
         services.AddScoped<IUserRepository, UserRepository>();

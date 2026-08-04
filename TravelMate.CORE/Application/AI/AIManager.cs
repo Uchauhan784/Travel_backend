@@ -23,6 +23,17 @@ public sealed class AIManager(IAIProvider aiProvider, IAIHistoryRepository histo
     public async Task<ApiResponse<AIResponseDto>> ChatAsync(Guid userId, AIChatRequestDto request, CancellationToken cancellationToken)
         => await GenerateAndStoreAsync(userId, request.TripId, "TravelChat", request.Message, cancellationToken).ConfigureAwait(false);
 
+    /// <inheritdoc />
+    public Task<ApiResponse<IReadOnlyList<RecommendationDto>>> GetRecommendationsAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        IReadOnlyList<RecommendationDto> recommendations = new List<RecommendationDto>
+        {
+            new("Tokyo", "Tech & Tradition", 95, "/images/tokyo.jpg"),
+            new("Paris", "City of Romance", 85, "/images/paris.jpg")
+        };
+        return Task.FromResult(ApiResponse<IReadOnlyList<RecommendationDto>>.Ok(recommendations));
+    }
+
     private async Task<ApiResponse<AIResponseDto>> GenerateAndStoreAsync(Guid userId, Guid? tripId, string feature, string prompt, CancellationToken cancellationToken)
     {
         var content = await aiProvider.GenerateAsync(prompt, cancellationToken).ConfigureAwait(false);

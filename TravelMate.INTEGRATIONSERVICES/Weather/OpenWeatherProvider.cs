@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using TravelMate.INTERFACE.CrossCutting;
 using TravelMate.INTERFACE.Model;
@@ -9,7 +8,7 @@ namespace TravelMate.INTEGRATIONSERVICES.Weather;
 /// <summary>
 /// Open-Meteo weather provider implementation (Free, no API key required).
 /// </summary>
-public sealed class OpenWeatherProvider(HttpClient httpClient, IConfiguration configuration, ILogger<OpenWeatherProvider> logger) : IWeatherProvider
+public sealed class OpenWeatherProvider(HttpClient httpClient, ILogger<OpenWeatherProvider> logger) : IWeatherProvider
 {
     /// <inheritdoc />
     public async Task<WeatherDto> GetWeatherAsync(string location, CancellationToken cancellationToken)
@@ -21,7 +20,7 @@ public sealed class OpenWeatherProvider(HttpClient httpClient, IConfiguration co
 
             if (!geoResponse.IsSuccessStatusCode)
             {
-                return new WeatherDto(location, 0, $"Geocoding lookup failed for {location}.");
+                return new WeatherDto(location, 0, $"Geocoding lookup failed for {location}.", 0, 0, 0, "None");
             }
 
             var geoString = await geoResponse.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
@@ -29,7 +28,7 @@ public sealed class OpenWeatherProvider(HttpClient httpClient, IConfiguration co
 
             if (!geoDocument.RootElement.TryGetProperty("results", out var results) || results.GetArrayLength() == 0)
             {
-                return new WeatherDto(location, 0, $"Location '{location}' not found.");
+                return new WeatherDto(location, 0, $"Location '{location}' not found.", 0, 0, 0, "None");
             }
 
             var firstResult = results[0];
@@ -37,28 +36,40 @@ public sealed class OpenWeatherProvider(HttpClient httpClient, IConfiguration co
             var lon = firstResult.GetProperty("longitude").GetDouble();
             var matchedName = firstResult.GetProperty("name").GetString() ?? location;
 
-            var weatherUrl = $"v1/forecast?latitude={lat}&longitude={lon}&current_weather=true";
+            var weatherUrl = $"v1/forecast?latitude={lat}&longitude={lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=uv_index_max";
             using var weatherResponse = await httpClient.GetAsync(weatherUrl, cancellationToken).ConfigureAwait(false);
 
             if (!weatherResponse.IsSuccessStatusCode)
             {
-                return new WeatherDto(matchedName, 0, $"Weather lookup failed with status code {weatherResponse.StatusCode}.");
+                return new WeatherDto(matchedName, 0, $"Weather lookup failed with status code {weatherResponse.StatusCode}.", 0, 0, 0, "None");
             }
 
             var weatherString = await weatherResponse.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
             using var weatherDocument = JsonDocument.Parse(weatherString);
 
-            var currentWeather = weatherDocument.RootElement.GetProperty("current_weather");
-            var temp = currentWeather.GetProperty("temperature").GetDecimal();
-            var code = currentWeather.GetProperty("weathercode").GetInt32();
+            var current = weatherDocument.RootElement.GetProperty("current");
+            var temp = current.GetProperty("temperature_2m").GetDecimal();
+            var humidity = current.GetProperty("relative_humidity_2m").GetInt32();
+            var windSpeed = current.GetProperty("wind_speed_10m").GetDecimal();
+            var code = current.GetProperty("weather_code").GetInt32();
+
+            decimal uvIndex = 0;
+            if (weatherDocument.RootElement.TryGetProperty("daily", out var daily) && 
+                daily.TryGetProperty("uv_index_max", out var uvArray) && 
+                uvArray.GetArrayLength() > 0)
+            {
+                var val = uvArray[0];
+                uvIndex = val.ValueKind != JsonValueKind.Null ? val.GetDecimal() : 0;
+            }
 
             var summary = GetWeatherSummary(code);
-            return new WeatherDto(matchedName, temp, summary);
+            var warning = GetWeatherWarning(code);
+            return new WeatherDto(matchedName, temp, summary, humidity, windSpeed, uvIndex, warning);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error fetching Open-Meteo weather data for {Location}", location);
-            return new WeatherDto(location, 0, $"Failed to retrieve weather data: {ex.Message}");
+            return new WeatherDto(location, 0, $"Failed to retrieve weather data: {ex.Message}", 0, 0, 0, "None");
         }
     }
 
@@ -75,5 +86,13 @@ public sealed class OpenWeatherProvider(HttpClient httpClient, IConfiguration co
         80 or 81 or 82 => "Rain showers",
         95 or 96 or 99 => "Thunderstorm",
         _ => "Fair"
+    };
+
+    private static string GetWeatherWarning(int code) => code switch
+    {
+        71 or 73 or 75 => "Heavy snow expected",
+        80 or 81 or 82 => "Heavy rain showers",
+        95 or 96 or 99 => "Severe thunderstorms",
+        _ => "None"
     };
 }
